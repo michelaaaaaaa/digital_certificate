@@ -1,0 +1,18 @@
+{
+    "document_name": "28-Tanda-tangan-digital-2023.pdf",
+    "algorithm": "RSA + SHA-256",
+    "hash_sha256": "2164691049289ff28fa4ad77b0ee16f635fecc93818d3daeafbe63ccfe63586c",
+    "hash_mod_n": 174825038,
+    "signature": 13746794,
+    "public_key": {
+        "e": 65537,
+        "n": 499238917
+    },
+    "signed_at": "2026-05-14T22:54:00",
+    "verification_status": "VALID",
+    "verified_at": "2026-05-14T23:27:50",
+    "verified_document_name": "28-Tanda-tangan-digital-2023.pdf",
+    "verified_hash_sha256": "2164691049289ff28fa4ad77b0ee16f635fecc93818d3daeafbe63ccfe63586c",
+    "verified_hash_mod_n": 174825038,
+    "signature_hash_mod_n": 174825038
+}

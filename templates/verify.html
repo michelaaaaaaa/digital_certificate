@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Verifikasi Tanda Tangan Digital</h1>
+<p class="subtitle">Upload dokumen asli dan file signature JSON untuk mengecek keabsahan tanda tangan.</p>
+
+<div class="card">
+    <form method="POST" enctype="multipart/form-data">
+        <label>Dokumen</label>
+        <input type="file" name="document" accept=".pdf,.doc,.docx,.txt,.jpg,.png" required>
+
+        <label>File Signature JSON</label>
+        <input type="file" name="signature" accept=".json" required>
+
+        <button type="submit">Verifikasi Dokumen</button>
+    </form>
+</div>
+
+{% if result %}
+<br>
+<div class="card wide-card">
+    {% if result.valid %}
+        <div class="result-valid">✅ Signature VALID — dokumen asli dan tidak berubah.</div>
+    {% else %}
+        <div class="result-invalid">❌ Signature TIDAK VALID — dokumen berubah atau signature salah.</div>
+    {% endif %}
+
+    <table>
+        <tr>
+            <th>Dokumen</th>
+            <td>{{ result.document_name }}</td>
+        </tr>
+        <tr>
+            <th>File Signature</th>
+            <td>{{ result.signature_file }}</td>
+        </tr>
+        <tr>
+            <th>Algoritma</th>
+            <td>{{ result.algorithm }}</td>
+        </tr>
+        <tr>
+            <th>Hash Dokumen Saat Ini</th>
+            <td><code>{{ result.current_hash_sha256 }}</code></td>
+        </tr>
+        <tr>
+            <th>Hash mod n Saat Ini</th>
+            <td>{{ result.current_hash_mod_n }}</td>
+        </tr>
+        <tr>
+            <th>Hash Hasil Verifikasi Signature</th>
+            <td>{{ result.signature_hash_mod_n }}</td>
+        </tr>
+        <tr>
+            <th>Waktu Signing</th>
+            <td>{{ result.signed_at }}</td>
+        </tr>
+        <tr>
+            <th>Waktu Verifikasi</th>
+            <td>{{ result.verified_at }}</td>
+        </tr>
+    </table>
+</div>
+{% endif %}
+{% endblock %}

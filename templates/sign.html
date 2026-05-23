@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Tanda Tangan Digital Dokumen</h1>
+<p class="subtitle">Menggunakan algoritma RSA dan SHA-256 untuk menjamin keaslian dokumen.</p>
+
+<div class="card">
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="document" accept=".pdf,.doc,.docx,.txt,.jpg,.png" required>
+        <button type="submit">Tandatangani Dokumen</button>
+    </form>
+</div>
+
+{% if signature_data %}
+<br>
+<div class="card wide-card">
+    <h2>Hasil Signing</h2>
+    <table>
+        <tr>
+            <th>Dokumen</th>
+            <td>{{ signature_data.document_name }}</td>
+        </tr>
+        <tr>
+            <th>Algoritma</th>
+            <td>{{ signature_data.algorithm }}</td>
+        </tr>
+        <tr>
+            <th>Hash SHA-256</th>
+            <td><code>{{ signature_data.hash_sha256 }}</code></td>
+        </tr>
+        <tr>
+            <th>Hash mod n</th>
+            <td>{{ signature_data.hash_mod_n }}</td>
+        </tr>
+        <tr>
+            <th>Digital Signature</th>
+            <td><code>{{ signature_data.signature }}</code></td>
+        </tr>
+        <tr>
+            <th>Waktu Signing</th>
+            <td>{{ signature_data.signed_at }}</td>
+        </tr>
+    </table>
+
+    <a class="button secondary" href="{{ download_url }}">Download File Signature JSON</a>
+</div>
+{% endif %}
+{% endblock %}

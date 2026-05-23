@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<p class="subtitle">Informasi kunci RSA dan daftar file signature yang sudah dibuat.</p>
+
+<div class="grid">
+    <div class="card wide-card">
+        <h2>Public Key</h2>
+        <p>Public key dipakai untuk verifikasi tanda tangan.</p>
+        <table>
+            <tr>
+                <th>e</th>
+                <td>{{ keys.public_key.e }}</td>
+            </tr>
+            <tr>
+                <th>n</th>
+                <td>{{ keys.public_key.n }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card wide-card">
+        <h2>Private Key</h2>
+        <p>Private key dipakai untuk signing dan harus dirahasiakan.</p>
+        <table>
+            <tr>
+                <th>d</th>
+                <td>{{ keys.private_key.d }}</td>
+            </tr>
+            <tr>
+                <th>n</th>
+                <td>{{ keys.private_key.n }}</td>
+            </tr>
+        </table>
+        <a class="button danger" href="{{ url_for('reset_keys') }}">Generate Ulang Kunci</a>
+    </div>
+</div>
+
+<br>
+
+<div class="card wide-card">
+    <h2>Riwayat Signature</h2>
+
+    {% if signatures %}
+        <table>
+            <tr>
+                <th>Dokumen</th>
+                <th>Algoritma</th>
+                <th>Waktu</th>
+                <th>Status Verifikasi</th>
+                <th>Download</th>
+            </tr>
+            {% for s in signatures %}
+            <tr>
+                <td>{{ s.document_name }}</td>
+                <td>{{ s.algorithm }}</td>
+                <td>{{ s.signed_at }}</td>
+
+                <td>
+                    {% if s.verification_status == "VALID" %}
+                        <span style="color: green; font-weight: bold;">VALID</span>
+                    {% elif s.verification_status == "TIDAK VALID" %}
+                        <span style="color: red; font-weight: bold;">TIDAK VALID</span>
+                    {% else %}
+                        <span style="color: gray; font-weight: bold;">Belum Diverifikasi</span>
+                    {% endif %}
+                </td>
+
+                <td><a href="{{ s.download_url }}">Download</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Belum ada dokumen yang ditandatangani.</p>
+    {% endif %}
+</div>
+{% endblock %}

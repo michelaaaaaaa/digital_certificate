@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Digital Signature</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+       body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb, #60a5fa);
+            color: #202124;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px;
+        }
+        .app {
+            width: min(1000px, 100%);
+            background: #f4f6fb;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 90px rgba(0,0,0,.35);
+        }
+
+        .navbar {
+            height: 58px;
+            background: #092326;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 34px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .nav a {
+            color: #e8f0f2;
+            text-decoration: none;
+            margin-left: 24px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .nav a:hover {
+            color: #90cdf4;
+        }
+
+        .content {
+            padding: 42px 36px;
+            min-height: 430px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 27px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            width: min(460px, 100%);
+            box-shadow: 0 18px 50px rgba(0,0,0,.1);
+        }
+
+        .wide-card {
+            width: 100%;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dde2ea;
+            border-radius: 8px;
+            background: white;
+            margin-bottom: 18px;
+        }
+
+        button, .button {
+            width: 100%;
+            border: none;
+            background: #244e9c;
+            color: white;
+            padding: 14px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        button:hover, .button:hover {
+            background: #183c7c;
+        }
+
+        .secondary {
+            background: #0f766e;
+            margin-top: 12px;
+        }
+
+        .secondary:hover {
+            background: #0b5f59;
+        }
+
+        .danger {
+            background: #b42318;
+        }
+
+        .danger:hover {
+            background: #8f1d15;
+        }
+
+        .alert {
+            padding: 12px 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #fee4e2;
+            color: #912018;
+        }
+
+        .success {
+            background: #dcfae6;
+            color: #067647;
+        }
+
+        .result-valid {
+            background: #dcfae6;
+            color: #067647;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .result-invalid {
+            background: #fee4e2;
+            color: #912018;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        th {
+            background: #eef2f7;
+        }
+
+        code {
+            word-break: break-all;
+            background: #eef2f7;
+            padding: 3px 6px;
+            border-radius: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 16px;
+            }
+
+            .navbar {
+                padding: 0 18px;
+            }
+
+            .nav a {
+                margin-left: 12px;
+                font-size: 13px;
+            }
+
+            .content {
+                padding: 28px 20px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <div class="navbar">
+            <div class="brand">🔐 Digital Signature</div>
+            <div class="nav">
+                <a href="{{ url_for('sign_page') }}">Sign</a>
+                <a href="{{ url_for('verify_page') }}">Verify</a>
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            </div>
+        </div>
+
+        <div class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

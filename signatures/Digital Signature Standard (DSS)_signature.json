@@ -1,0 +1,18 @@
+{
+    "document_name": "Digital Signature Standard (DSS).pdf",
+    "algorithm": "RSA + SHA-256",
+    "hash_sha256": "a81af9424287a8e15545500a9641cd3a5c0aa1771532d4e2d34f997cf73e5e5f",
+    "hash_mod_n": 394173425,
+    "signature": 321174537,
+    "public_key": {
+        "e": 65537,
+        "n": 452615041
+    },
+    "signed_at": "2026-05-15T19:46:15",
+    "verification_status": "TIDAK VALID",
+    "verified_at": "2026-05-15T19:54:50",
+    "verified_document_name": "28-Tanda-tangan-digital-2023.pdf",
+    "verified_hash_sha256": "2164691049289ff28fa4ad77b0ee16f635fecc93818d3daeafbe63ccfe63586c",
+    "verified_hash_mod_n": 244345281,
+    "signature_hash_mod_n": 394173425
+}
